@@ -3,143 +3,102 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { 
-  Menu, X, Instagram, Phone, Mail, MapPin, 
-  ArrowRight, Loader2, CheckCheck, ImageOff,
-  Palette, Scissors, Heart, PackageCheck, Users, BadgeCheck
+  Menu, X, Phone, Mail, MapPin, Instagram, 
+  ArrowRight, CheckCheck, Loader2, ImageOff,
+  Globe, Focus, ShieldCheck, Users, Package, Award
 } from 'lucide-react';
 
 // DESIGN DECISIONS:
 // Layout Energy: editorial
-// Depth Treatment: layered
-// Divider Style: D-RULE
-// Typography Personality: refined
+// Depth Treatment: glassmorphic
+// Divider Style: D-QUOTE
+// Typography Personality: editorial
 
-const brand = {
+const BRAND = {
   name: "27th Beauty",
-  tagline: "Polished to Perfection",
-  description: "An editorial-grade destination for premium nail supplies and artisan press-on nails, curated for beauty professionals and enthusiasts who demand precision and luxury.",
+  tagline: "Polished to Perfection.",
+  description: "Benin City's premier destination for high-end press-on nails and professional-grade beauty supplies, curated for nail technicians and style enthusiasts.",
   industry: "beauty",
   region: "nigeria",
   currency: "₦"
 };
 
-const IMAGES = {
-  hero: "https://images.unsplash.com/photo-1604654894610-df49ff66a7cb?q=80&w=2000&auto=format&fit=crop",
-  products: [
-    "https://images.unsplash.com/photo-1632345031435-8727f6897d53?q=80&w=800&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?q=80&w=800&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1607779097040-26e80aa78e66?q=80&w=800&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1522337660859-02fbefca4702?q=80&w=800&auto=format&fit=crop"
-  ],
-  gallery: [
-    "https://picsum.photos/seed/beauty1/600/800",
-    "https://picsum.photos/seed/beauty2/600/400",
-    "https://picsum.photos/seed/beauty3/600/700",
-    "https://picsum.photos/seed/beauty4/600/500",
-    "https://picsum.photos/seed/beauty5/600/600",
-    "https://picsum.photos/seed/beauty6/600/800"
-  ]
+const COLORS = {
+  primary: "#FF1493",
+  secondary: "#FCFAFB",
+  accent: "#D4AF37"
 };
 
-const features = [
-  { 
-    title: "Curated Sourcing", 
-    description: "Every product is personally selected and shipped from abroad to ensure global standards.", 
-    icon: PackageCheck 
+const PRODUCTS = [
+  {
+    name: "Luxury Artisan Press-Ons",
+    description: "Handcrafted, reusable nails designed for the woman who demands elegance in minutes.",
+    price: "₦15,500",
+    image: "https://images.unsplash.com/photo-1673241073898-8d5980599f9e?auto=format&fit=crop&q=80&w=1080"
   },
-  { 
-    title: "Precision Tools", 
-    description: "Supplies designed for technicians who prioritize clean lines and flawless finishes.", 
-    icon: Scissors 
+  {
+    name: "Pro-Tech Acrylic Kit",
+    description: "The technician's choice. High-pigment powders and superior adhesion formulas.",
+    price: "₦85,000",
+    image: "https://images.unsplash.com/photo-1558108545-a0f86eda7d55?auto=format&fit=crop&q=80&w=1080"
   },
-  { 
-    title: "Clean Luxe Aesthetic", 
-    description: "A soft feminine approach to high-performance beauty essentials.", 
-    icon: Heart 
+  {
+    name: "Signature UV Gel Set",
+    description: "Chip-resistant, high-gloss gel polishes imported for long-lasting brilliance.",
+    price: "₦12,000",
+    image: "https://images.unsplash.com/photo-1660368821995-dd40f3b84dc0?auto=format&fit=crop&q=80&w=1080"
+  },
+  {
+    name: "Benin City Beauty Bundle",
+    description: "A curated collection of essentials for the modern beauty lover.",
+    price: "₦45,000",
+    image: "https://images.unsplash.com/photo-1777287852750-53eb2ca506e9?auto=format&fit=crop&q=80&w=1080"
   }
 ];
 
-const products = [
-  {
-    name: "Signature Artisan Press-On Set",
-    description: "Hand-painted, salon-quality press-ons designed for durability and a seamless fit.",
-    price: "₦15,000"
-  },
-  {
-    name: "Pro-Series Acrylic Monomer",
-    description: "High-clarity, non-yellowing formula imported for professional nail technicians.",
-    price: "₦85,000"
-  },
-  {
-    name: "Ultra-Fine Liner Brush Duo",
-    description: "Synthetic precision brushes for intricate nail art and perfect French tips.",
-    price: "₦7,500"
-  },
-  {
-    name: "Luxury Nail Prep Dehydrator",
-    description: "The essential foundation for long-lasting enhancements and superior adhesion.",
-    price: "₦4,500"
-  }
+const FEATURES = [
+  { title: "International Quality", description: "Every item is meticulously sourced and shipped from abroad to ensure global standards.", icon: Globe },
+  { title: "Precision Design", description: "Focused on the fine details that professional nail technicians require.", icon: Focus },
+  { title: "Luxe Durability", description: "Premium materials that maintain their 'polished to perfection' look for weeks.", icon: ShieldCheck }
 ];
 
-const stats = [
-  { number: '3,000+', label: 'Items Shipped', icon: PackageCheck },
-  { number: '591', label: 'Beauty Insiders', icon: Users },
-  { number: '100%', label: 'Quality Grade', icon: BadgeCheck }
+const TESTIMONIALS = [
+  { name: "Efe Omorogbe", role: "Lead Tech, Efe Studio", text: "The only shop in Benin City where I can find international standard nail supplies. The quality of the press-ons is unmatched." },
+  { name: "Precious Osaze", role: "Beauty Lover", text: "Okoko's attention to detail is evident in every order. My salon has leveled up since switching to 27th Beauty products." }
 ];
 
-const testimonials = [
-  { name: "Efe Omorogbe", text: "The best press-ons I have ever used in Benin City. The fit is so natural and the quality is unmatched.", role: "MUA" },
-  { name: "Nneka Adeyemi", text: "Finally, a supplier that understands what professional nail techs actually need. The monomer is top-tier.", role: "Nail Artist" }
+const GALLERY = [
+  "https://images.unsplash.com/photo-1673241073904-2bc6b284b03e?auto=format&fit=crop&q=80&w=800",
+  "https://images.unsplash.com/photo-1777288390469-828f8816231c?auto=format&fit=crop&q=80&w=800",
+  "https://images.unsplash.com/photo-1636019411401-82485711b6ba?auto=format&fit=crop&q=80&w=800",
+  "https://images.unsplash.com/photo-1600869515878-e1e14dedc152?auto=format&fit=crop&q=80&w=800",
+  "https://images.unsplash.com/photo-1617220829376-08127ba965dc?auto=format&fit=crop&q=80&w=800",
+  "https://images.unsplash.com/photo-1725792825094-9e1737d1ae61?auto=format&fit=crop&q=80&w=800"
 ];
 
-const useScrollReveal = (threshold = 0.15) => {
+const useScrollReveal = (threshold = 0.1) => {
   const ref = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setIsVisible(true); },
-      { threshold }
-    );
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setIsVisible(true);
+    }, { threshold });
     if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
-  }, []);
+  }, [threshold]);
   return { ref, isVisible };
 };
 
-function SafeImage({ src, alt, fill, width, height, className, priority }: {
-  src: string; alt: string; fill?: boolean; width?: number; height?: number;
-  className?: string; priority?: boolean;
-}) {
+function SafeImage({ src, alt, fill, className, priority }: { src: string; alt: string; fill?: boolean; className?: string; priority?: boolean }) {
   const [error, setError] = useState(false);
   if (error) {
     return (
-      <div className={`flex items-center justify-center bg-zinc-900 ${className}`}>
-        <ImageOff size={24} className="text-zinc-700" />
+      <div className={`flex items-center justify-center bg-zinc-100 ${className}`}>
+        <ImageOff size={24} className="text-zinc-300" />
       </div>
     );
   }
-  return (
-    <Image 
-      src={src} alt={alt} fill={fill}
-      width={!fill ? (width ?? 800) : undefined}
-      height={!fill ? (height ?? 600) : undefined}
-      className={className} priority={priority}
-      onError={() => setError(true)} 
-    />
-  );
-}
-
-function SectionDivider() {
-  return (
-    <div className="py-16 flex items-center gap-8 px-8 max-w-6xl mx-auto">
-      <div className="flex-1 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
-      <span className="text-primary font-mono text-xs tracking-[0.4em] uppercase whitespace-nowrap opacity-70">
-        {brand.tagline}
-      </span>
-      <div className="flex-1 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
-    </div>
-  );
+  return <Image src={src} alt={alt} fill={fill} width={!fill ? 1000 : undefined} height={!fill ? 800 : undefined} className={className} priority={priority} onError={() => setError(true)} />;
 }
 
 export default function Page() {
@@ -152,265 +111,306 @@ export default function Page() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Section reveals
-  const heroReveal = useScrollReveal();
-  const productsReveal = useScrollReveal();
-  const featuresReveal = useScrollReveal();
-  const galleryReveal = useScrollReveal();
-  const aboutReveal = useScrollReveal();
-  const testimonialsReveal = useScrollReveal();
-  const contactReveal = useScrollReveal();
-
   return (
     <main className="relative">
-      {/* HEADER */}
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? 'bg-accent/95 backdrop-blur-xl py-4 shadow-2xl border-b border-white/5' : 'bg-transparent py-6'}`}>
-        <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-primary flex items-center justify-center text-accent font-black text-xl">27</div>
-            <span className="font-heading text-2xl font-bold text-white tracking-tight hidden sm:block">Beauty</span>
-          </div>
+      {/* Header */}
+      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? 'bg-white shadow-xl py-3' : 'bg-transparent py-6'}`}>
+        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+          <a href="#hero" className={`text-2xl font-heading font-black tracking-tight transition-colors ${scrolled ? 'text-primary' : 'text-white'}`}>
+            27<span className={scrolled ? 'text-accent' : 'text-white/60'}>TH</span> BEAUTY
+          </a>
           
           <div className="hidden md:flex items-center gap-10">
-            {['Home', 'Shop', 'Our Story', 'Contact'].map((item) => (
-              <a key={item} href={`#${item.toLowerCase().replace(' ', '')}`} className="text-white/60 hover:text-primary transition-colors text-sm font-medium tracking-wide uppercase">
-                {item}
+            {['Founder', 'Shop', 'Visit Us'].map((link) => (
+              <a key={link} href={`#${link.toLowerCase().replace(' ', '')}`} className={`text-sm font-bold uppercase tracking-widest hover:text-accent transition-colors ${scrolled ? 'text-zinc-800' : 'text-white'}`}>
+                {link}
               </a>
             ))}
-            <a href="#contact" className="bg-primary text-accent px-6 py-2.5 font-bold text-sm hover:brightness-110 transition rounded-full">
+            <a href="#contact" className="bg-accent text-zinc-900 px-6 py-2.5 rounded-full font-black text-sm transition-transform hover:scale-105">
               Get Started
             </a>
           </div>
 
-          <button className="md:hidden text-white" onClick={() => setMobileMenu(true)}>
-            <Menu size={24} />
+          <button className="md:hidden text-primary" onClick={() => setMobileMenu(true)}>
+            <Menu className={scrolled ? 'text-primary' : 'text-white'} />
           </button>
         </div>
       </nav>
 
-      {/* MOBILE MENU */}
-      <div className={`fixed inset-0 z-[100] bg-accent transition-transform duration-500 ${mobileMenu ? 'translate-x-0' : 'translate-x-full'}`}>
-        <div className="p-8 flex flex-col h-full">
-          <div className="flex justify-between items-center mb-16">
-            <span className="font-heading text-3xl font-black text-white">27th Beauty</span>
-            <button onClick={() => setMobileMenu(false)} className="text-white"><X size={32} /></button>
-          </div>
+      {/* Mobile Sidebar */}
+      <div className={`fixed inset-0 z-[60] transition-transform duration-500 ${mobileMenu ? 'translate-x-0' : 'translate-x-full'}`}>
+        <div className="absolute inset-0 bg-black/40" onClick={() => setMobileMenu(false)} />
+        <div className="absolute right-0 top-0 h-full w-[80%] bg-primary p-10 flex flex-col">
+          <button className="self-end text-white mb-20" onClick={() => setMobileMenu(false)}><X size={32} /></button>
           <div className="flex flex-col gap-8">
-            {['Home', 'Shop', 'Our Story', 'Contact'].map((item) => (
-              <a key={item} href={`#${item.toLowerCase().replace(' ', '')}`} onClick={() => setMobileMenu(false)} className="text-4xl font-heading font-bold text-white hover:text-primary transition-colors">
-                {item}
+            {['Founder', 'Shop', 'Visit Us'].map((link) => (
+              <a key={link} href={`#${link.toLowerCase().replace(' ', '')}`} onClick={() => setMobileMenu(false)} className="text-3xl font-heading font-black text-white">
+                {link}
               </a>
             ))}
           </div>
-          <div className="mt-auto pt-10 border-t border-white/10">
-            <p className="text-white/40 text-sm">Visit our studio in Benin City</p>
+          <div className="mt-auto pt-10 border-t border-white/10 text-white/60 text-sm">
+            Benin City, Nigeria
           </div>
         </div>
       </div>
 
-      {/* HERO SECTION - HR-B */}
-      <section id="home" className="min-h-screen relative flex items-end pb-32 px-6 md:px-16 overflow-hidden">
-        <SafeImage src={IMAGES.hero} alt="27th Beauty Hero" fill className="object-cover" priority />
-        <div className="absolute inset-0 bg-gradient-to-t from-accent via-accent/40 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-accent/70 via-accent/20 to-transparent" />
+      {/* HERO SECTION (HR-A Pattern) */}
+      <section id="hero" className="min-h-screen relative flex items-center justify-center bg-gradient-to-br from-primary via-primary/95 to-zinc-900 px-6 overflow-hidden">
+        <div className="absolute top-1/4 left-1/4 w-[32rem] h-[32rem] bg-accent/20 rounded-full blur-[120px] pointer-events-none animate-float" />
+        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-white/10 rounded-full blur-[100px] pointer-events-none" />
         
-        <div className={`relative z-10 max-w-4xl transition-all duration-1000 ${heroReveal.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`} ref={heroReveal.ref}>
-          <h1 className="font-heading text-6xl md:text-9xl font-black text-white leading-[0.85] tracking-tighter">
-            The New <span className="text-primary italic">Standard</span> of Polished.
-          </h1>
-          <p className="text-white/70 mt-8 text-xl max-w-2xl leading-relaxed">
-            Luxury press-ons and premium supplies curated by Okoko Oghenevwaire Ani for the modern nail professional.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-6 mt-12">
-            <a href="#products" className="bg-primary text-accent px-12 py-5 font-black text-lg hover:brightness-110 transition rounded-full text-center">
-              Discover Collection
-            </a>
-            <a href="#about" className="text-white border-b-2 border-white/20 pb-1 hover:border-primary hover:text-primary transition-all font-medium self-start sm:self-center text-lg">
-              The Curator Story →
-            </a>
+        <div className="relative z-10 text-center max-w-5xl">
+          <div className="animate-fadeIn opacity-0 [animation-fill-mode:forwards]">
+            <h1 className="font-heading text-6xl md:text-[9vw] font-black text-white leading-[0.9] tracking-tighter mb-8">
+              A New Standard of Soft <span className="text-stroke">Feminine</span> Luxury
+            </h1>
+            <p className="text-white/70 mt-4 text-lg md:text-2xl max-w-2xl mx-auto font-light leading-relaxed">
+              Experience the shocking pink and white allure of 27th Beauty. Curated by professionals, designed for perfection.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-5 justify-center mt-12 animate-slideUp opacity-0 [animation-delay:400ms] [animation-fill-mode:forwards]">
+              <a href="#shop" className="bg-accent text-zinc-900 px-12 py-5 font-black text-lg hover:brightness-110 hover:scale-105 transition-all rounded-full shadow-2xl">
+                Shop the Collection
+              </a>
+              <a href="#founder" className="border border-white/20 text-white px-12 py-5 font-bold text-lg hover:bg-white/10 transition-all rounded-full backdrop-blur-md">
+                Meet Ani
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Hero Footer Stats */}
+        <div className="absolute bottom-10 left-0 right-0 px-6 hidden md:block animate-fadeIn opacity-0 [animation-delay:800ms] [animation-fill-mode:forwards]">
+          <div className="max-w-7xl mx-auto flex justify-between items-center text-white/40 font-mono text-xs uppercase tracking-[0.5em]">
+            <span>Benin City, Nigeria</span>
+            <div className="flex gap-8">
+              <span>Artisan Press-Ons</span>
+              <span>Pro Supplies</span>
+            </div>
           </div>
         </div>
       </section>
 
-      <SectionDivider />
+      {/* ABOUT / FOUNDER SECTION (Custom Editorial) */}
+      <section id="founder" className="py-28 bg-secondary px-6 overflow-hidden">
+        <RevealContainer variant="V3">
+          <div className="max-w-7xl mx-auto grid md:grid-cols-[1fr_1fr] gap-20 items-center">
+            <div className="relative">
+              <div className="aspect-[4/5] relative z-10 rounded-2xl overflow-hidden shadow-2xl">
+                <SafeImage src="https://images.unsplash.com/photo-1777287852750-53eb2ca506e9?auto=format&fit=crop&q=80&w=1080" alt="Okoko Oghenevwaire Ani" fill className="object-cover" />
+              </div>
+              <div className="absolute -top-10 -left-10 w-40 h-40 bg-accent/10 rounded-full blur-3xl" />
+              <div className="absolute -bottom-10 -right-10 w-60 h-60 bg-primary/5 rounded-full blur-3xl" />
+            </div>
+            
+            <div className="flex flex-col">
+              <span className="text-accent font-mono text-xs font-black tracking-[0.4em] uppercase mb-6">The Visionary</span>
+              <h2 className="text-5xl md:text-7xl font-heading font-black text-zinc-900 leading-none mb-10 italic">
+                Okoko Oghenevwaire <span className="text-primary not-italic">Ani</span>
+              </h2>
+              <div className="space-y-6 text-zinc-600 text-lg leading-relaxed max-w-lg">
+                <p>Founded by <span className="text-zinc-900 font-bold">Okoko Oghenevwaire Ani</span>, 27th Beauty was born from a relentless passion for precision.</p>
+                <p>Ani recognized the gap between average supplies and the high-quality needs of dedicated technicians. Every product reflects her commitment to quality-driven beauty.</p>
+              </div>
 
-      {/* PRODUCTS SECTION - P-STAGGER */}
-      <section id="shop" ref={productsReveal.ref} className="py-28 px-6 bg-accent overflow-hidden">
-        <div className="max-w-6xl mx-auto space-y-32">
-          <div className="text-center max-w-2xl mx-auto mb-20">
-            <h2 className="text-5xl md:text-6xl font-heading font-black text-white mb-6">The Shop</h2>
-            <p className="text-white/40 text-lg uppercase tracking-widest">High-quality essentials for technicians and beauty lovers.</p>
+              <div className="grid grid-cols-3 gap-8 mt-16 pt-10 border-t border-zinc-200">
+                {[
+                  { n: "591+", l: "Followers", i: Users },
+                  { n: "3k+", l: "Shipped", i: Package },
+                  { n: "100%", l: "Verified", i: Award }
+                ].map((s, idx) => (
+                  <div key={idx}>
+                    <p className="text-3xl font-heading font-black text-primary">{s.n}</p>
+                    <p className="text-[10px] uppercase tracking-widest font-black text-zinc-400 mt-1">{s.l}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </RevealContainer>
+      </section>
+
+      {/* D-QUOTE DIVIDER */}
+      <div className="py-24 px-8 text-center bg-primary/5 border-y border-primary/10 relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--primary)/5,transparent_70%)]" />
+        <p className="relative font-heading text-3xl md:text-5xl font-black text-zinc-900 max-w-3xl mx-auto leading-tight italic">
+          &ldquo;Polished to Perfection.&rdquo;
+        </p>
+        <p className="relative text-zinc-400 mt-5 text-xs tracking-[0.5em] uppercase">27th Beauty Signature</p>
+      </div>
+
+      {/* PRODUCTS SECTION (P-STAGGER Pattern) */}
+      <section id="shop" className="py-28 px-6 bg-secondary overflow-hidden">
+        <div className="max-w-7xl mx-auto">
+          <div className="mb-20">
+            <h2 className="text-5xl md:text-7xl font-heading font-black text-zinc-900">The E-Commerce <span className="text-primary">Edit</span></h2>
+            <p className="text-zinc-500 text-xl mt-4">High-quality essentials for the modern nail artist.</p>
           </div>
           
-          {products.map((p, i) => (
-            <div key={i} className={`flex flex-col ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} items-center gap-12 md:gap-24 transition-all duration-1000 ${productsReveal.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-16'}`}>
-              <div className="w-full md:w-1/2 relative group">
-                <div className="aspect-[4/5] relative rounded-3xl overflow-hidden shadow-2xl">
-                  <SafeImage src={IMAGES.products[i]} alt={p.name} fill className="object-cover group-hover:scale-110 transition-transform duration-1000" />
+          <div className="space-y-32">
+            {PRODUCTS.map((p, i) => (
+              <RevealContainer key={i} variant="V4" index={i}>
+                <div className={`flex flex-col ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} items-center gap-12 md:gap-24`}>
+                  <div className="w-full md:w-1/2 group">
+                    <div className="aspect-[4/5] relative rounded-3xl overflow-hidden shadow-2xl transition-transform duration-700 group-hover:scale-[1.02]">
+                      <SafeImage src={p.image} alt={p.name} fill className="object-cover" />
+                      <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors" />
+                    </div>
+                  </div>
+                  <div className="w-full md:w-1/2">
+                    <span className="font-mono text-accent text-sm font-black tracking-widest uppercase mb-4 block">Collection 0{i + 1}</span>
+                    <h3 className="text-4xl md:text-5xl font-heading font-black text-zinc-900 leading-tight mb-6">{p.name}</h3>
+                    <p className="text-zinc-500 text-lg mb-8 leading-relaxed max-w-md">{p.description}</p>
+                    <div className="flex items-center gap-8">
+                      <span className="text-3xl font-black text-primary font-heading">{p.price}</span>
+                      <a href="#contact" className="bg-zinc-900 text-white px-8 py-3.5 rounded-full font-bold hover:bg-primary transition-colors flex items-center gap-2 group">
+                        Order Now <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+                      </a>
+                    </div>
+                  </div>
                 </div>
-                <div className={`absolute -bottom-6 ${i % 2 === 0 ? '-right-6' : '-left-6'} w-1/2 h-1/2 bg-primary/20 rounded-3xl -z-10 blur-3xl`} />
-              </div>
-              <div className={`w-full md:w-1/2 ${i % 2 === 0 ? 'text-left' : 'md:text-right'}`}>
-                <span className="font-mono text-primary text-sm font-bold tracking-[0.3em] uppercase mb-4 block">
-                  0{i + 1} — Professional Grade
-                </span>
-                <h3 className="font-heading text-4xl md:text-6xl font-black text-white leading-tight">{p.name}</h3>
-                <p className="text-white/50 mt-6 text-xl leading-relaxed">{p.description}</p>
-                <div className={`mt-10 flex flex-col gap-6 ${i % 2 === 0 ? 'items-start' : 'md:items-end'}`}>
-                  <span className="text-4xl font-black text-primary">{p.price}</span>
-                  <a href="#contact" className="bg-white text-accent px-10 py-4 rounded-full font-black text-base hover:bg-primary hover:text-accent transition-all">
-                    Order Now
-                  </a>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* FEATURES SECTION - F-NUMBERED */}
-      <section ref={featuresReveal.ref} className="py-32 px-6 bg-secondary text-accent">
-        <div className="max-w-5xl mx-auto">
-          <div className="mb-20">
-            <h2 className="font-heading text-6xl font-black text-accent mb-6">The 27th Standard</h2>
-            <p className="text-accent/60 text-xl max-w-xl leading-relaxed">Why leading technicians choose our curated supplies from Benin City to the world.</p>
-          </div>
-          <div className="divide-y divide-accent/10 border-t border-accent/10">
-            {features.map((f, i) => (
-              <div key={i} className={`py-14 flex flex-col md:flex-row items-start gap-12 transition-all duration-700 ${featuresReveal.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`} style={{ transitionDelay: `${i * 150}ms` }}>
-                <span className="font-heading text-6xl font-black text-primary/20 shrink-0 w-24">0{i + 1}</span>
-                <div className="flex-1">
-                  <h3 className="font-heading text-3xl font-bold text-accent mb-4">{f.title}</h3>
-                  <p className="text-accent/60 text-lg leading-relaxed max-w-2xl">{f.description}</p>
-                </div>
-                <div className="w-16 h-16 rounded-full border border-accent/10 flex items-center justify-center shrink-0">
-                  <f.icon className="text-primary" size={28} />
-                </div>
-              </div>
+              </RevealContainer>
             ))}
           </div>
         </div>
       </section>
 
-      {/* GALLERY SECTION - MASONRY */}
-      <section id="portfolio" ref={galleryReveal.ref} className="py-28 px-6 bg-accent">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="font-heading text-5xl font-black text-white mb-4">The Portfolio</h2>
-          <p className="text-white/40 mb-16 text-lg tracking-widest uppercase">Visual inspiration from our latest drops.</p>
-          <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
-            {IMAGES.gallery.map((src, i) => (
-              <div key={i} className={`break-inside-avoid group relative rounded-2xl overflow-hidden transition-all duration-700 ${galleryReveal.isVisible ? 'opacity-100 blur-0 scale-100' : 'opacity-0 blur-sm scale-95'}`} style={{ transitionDelay: `${i * 100}ms` }}>
-                <SafeImage src={src} alt={`Portfolio item ${i}`} className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700" />
-                <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
-                  <Instagram className="text-white" size={32} />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ABOUT SECTION - THE CURATOR (EDITORIAL SPLIT) */}
-      <section id="ourstory" ref={aboutReveal.ref} className="py-32 px-6 bg-secondary overflow-hidden">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-[1fr_1.2fr] gap-20 items-center">
-          <div className={`relative transition-all duration-1000 ${aboutReveal.isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-20'}`}>
-            <div className="aspect-[3/4] relative rounded-3xl overflow-hidden shadow-[30px_30px_0px_theme(colors.primary)]">
-               <SafeImage src="https://images.unsplash.com/photo-1594465919760-441fe5908ab0?q=80&w=800&auto=format&fit=crop" alt="The Curator" fill className="object-cover" />
-            </div>
-          </div>
-          <div className={`transition-all duration-1000 delay-300 ${aboutReveal.isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-20'}`}>
-            <span className="text-primary font-mono text-sm tracking-[0.5em] uppercase mb-4 block">Signature Story</span>
-            <h2 className="font-heading text-6xl md:text-7xl font-black text-accent mb-8">The Curator</h2>
-            <div className="space-y-6 text-accent/70 text-lg leading-relaxed">
-              <p>For Okoko Oghenevwaire Ani, beauty is a precise science. As the visionary behind 27th Beauty, she has dedicated her career to sourcing the finest professional supplies from across the globe.</p>
-              <p>Her journey is fueled by a relentless passion for quality and an eye for the delicate details that turn a simple manicure into a masterpiece. From Benin City to beauty counters across the region, 27th Beauty is more than a shop—it is a commitment to reliability, precision, and the art of the detail.</p>
-            </div>
-            <div className="grid grid-cols-3 gap-8 mt-16 pt-10 border-t border-accent/10">
-              {stats.map((s, i) => (
-                <div key={i}>
-                  <p className="font-heading text-3xl font-black text-accent">{s.number}</p>
-                  <p className="text-accent/40 text-[10px] uppercase tracking-widest mt-1 font-bold">{s.label}</p>
+      {/* GALLERY SECTION (Masonry) */}
+      <section className="py-28 px-6 bg-zinc-900">
+        <RevealContainer variant="V7">
+          <div className="max-w-7xl mx-auto">
+            <h2 className="text-5xl font-heading font-black text-white text-center mb-20 italic">The Editorial <span className="text-primary not-italic">Lookbook</span></h2>
+            <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+              {GALLERY.map((src, i) => (
+                <div key={i} className="break-inside-avoid relative rounded-2xl overflow-hidden group">
+                  <SafeImage src={src} alt={`Gallery item ${i + 1}`} className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-1000" />
+                  <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </div>
               ))}
             </div>
           </div>
-        </div>
+        </RevealContainer>
       </section>
 
-      {/* TESTIMONIALS - T-SPOTLIGHT */}
-      <section ref={testimonialsReveal.ref} className="py-32 px-6 bg-primary">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="font-heading text-5xl md:text-7xl font-black text-accent mb-20 leading-none">Client Love</h2>
-          <div className="space-y-12">
-            {testimonials.map((t, i) => (
-              <div key={i} className={`relative py-14 px-8 rounded-[3rem] border-2 border-accent/10 bg-white/10 backdrop-blur-md transition-all duration-700 ${testimonialsReveal.isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`} style={{ transitionDelay: `${i * 200}ms` }}>
-                <p className="text-accent text-2xl md:text-3xl font-heading font-medium italic leading-relaxed">&ldquo;{t.text}&rdquo;</p>
-                <div className="mt-10 flex items-center justify-center gap-4">
-                  <div className="w-14 h-14 rounded-full bg-accent text-primary flex items-center justify-center font-black text-xl">
-                    {t.name.charAt(0)}
+      {/* FEATURES SECTION (F-ICON-GRID) */}
+      <section className="py-28 px-6 bg-secondary">
+        <RevealContainer variant="V2">
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center mb-20">
+              <h2 className="text-5xl font-heading font-black text-zinc-900">Why 27th Beauty?</h2>
+              <p className="text-zinc-400 mt-4 tracking-widest uppercase text-sm">The intersection of quality and luxury</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+              {FEATURES.map((f, i) => (
+                <div key={i} className="text-center p-12 glass-panel rounded-[3rem] shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group">
+                  <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-8 group-hover:bg-primary transition-colors">
+                    <f.icon size={32} className="text-primary group-hover:text-white transition-colors" />
                   </div>
-                  <div className="text-left">
-                    <p className="font-bold text-accent text-lg">{t.name}</p>
-                    <p className="text-accent/60 text-sm font-mono uppercase tracking-widest">{t.role}</p>
+                  <h3 className="text-2xl font-heading font-black text-zinc-900 mb-4">{f.title}</h3>
+                  <p className="text-zinc-500 leading-relaxed">{f.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </RevealContainer>
+      </section>
+
+      {/* TESTIMONIALS (T-SPOTLIGHT) */}
+      <section className="py-28 px-6 bg-primary overflow-hidden relative">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-accent/20 blur-[150px] -translate-y-1/2 translate-x-1/2" />
+        <RevealContainer variant="V5">
+          <div className="max-w-4xl mx-auto text-center relative z-10">
+            <h2 className="text-5xl font-heading font-black text-white mb-20">Loved by Professionals</h2>
+            <div className="space-y-16">
+              {TESTIMONIALS.map((t, i) => (
+                <div key={i} className="relative py-12 px-8 rounded-[4rem] border border-white/20 bg-white/5 backdrop-blur-md">
+                  <p className="text-2xl md:text-3xl font-light text-white italic leading-relaxed mb-10">
+                    &ldquo;{t.text}&rdquo;
+                  </p>
+                  <div className="flex flex-col items-center">
+                    <div className="w-16 h-16 bg-accent rounded-full mb-4 flex items-center justify-center text-zinc-900 font-black text-xl border-4 border-white/10">
+                      {t.name.charAt(0)}
+                    </div>
+                    <p className="font-heading font-bold text-white text-xl">{t.name}</p>
+                    <p className="text-white/60 text-sm uppercase tracking-widest mt-1">{t.role}</p>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CONTACT SECTION - C3 */}
-      <section id="contact" ref={contactReveal.ref} className="py-32 px-6 bg-accent">
-        <div className="max-w-2xl mx-auto text-center">
-          <p className="text-primary font-mono text-xs tracking-[0.4em] uppercase mb-4 opacity-60">Get In Touch</p>
-          <h2 className={`font-heading text-5xl md:text-7xl font-black text-white mb-6 transition-all duration-700 ${contactReveal.isVisible ? 'opacity-100 skew-y-0' : 'opacity-0 skew-y-2 translate-y-8'}`}>Visit the Studio</h2>
-          <p className="text-white/40 mb-16 text-xl leading-relaxed">Let's refine your craft. Reach out for wholesale inquiries or custom press-on consultations.</p>
-          
-          <div className="text-left">
-            <ContactForm />
-          </div>
-
-          <div className="mt-20 grid grid-cols-1 md:grid-cols-2 gap-10 border-t border-white/10 pt-16">
-            <div className="flex flex-col items-center">
-              <MapPin className="text-primary mb-4" size={32} />
-              <p className="text-white/70 text-sm leading-relaxed max-w-[200px]">{brand.address}</p>
-            </div>
-            <div className="flex flex-col items-center">
-              <Instagram className="text-primary mb-4" size={32} />
-              <a href="https://www.instagram.com/27th_beauty_/" className="text-white/70 text-sm hover:text-primary transition-colors">@27th_beauty_</a>
+              ))}
             </div>
           </div>
-        </div>
+        </RevealContainer>
       </section>
 
-      {/* FOOTER */}
-      <footer className="py-16 px-6 bg-accent border-t border-white/5">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 bg-primary flex items-center justify-center text-accent font-black text-2xl">27</div>
+      {/* CONTACT SECTION (C3 Centered) */}
+      <section id="contact" className="py-32 px-6 bg-zinc-900 overflow-hidden">
+        <RevealContainer variant="V1">
+          <div className="max-w-2xl mx-auto text-center">
+            <p className="text-accent font-mono text-xs tracking-[0.5em] uppercase mb-6">Connect</p>
+            <h2 className="text-5xl font-heading font-black text-white mb-8">Visit the Complex</h2>
+            <p className="text-white/40 mb-16 text-lg">Experience luxury in person or reach out for inquiries. Sharp delivery across Benin City.</p>
+            
             <div className="text-left">
-              <span className="font-heading text-2xl font-bold text-white block">27th Beauty</span>
-              <span className="text-white/30 text-[10px] uppercase tracking-[0.3em]">Sharp delivery, nationwide.</span>
+              <ContactForm />
             </div>
+
+            <div className="mt-20 grid grid-cols-1 md:grid-cols-2 gap-8 text-white/60">
+              <div className="flex flex-col items-center gap-3">
+                <MapPin className="text-accent" />
+                <p className="text-sm">D’Team Complex, Adesuwa by Water Resources Junction, Benin City</p>
+              </div>
+              <div className="flex flex-col items-center gap-3">
+                <Phone className="text-accent" />
+                <p className="text-sm">wa.me/message/4BZ26BABMJQJI1</p>
+              </div>
+            </div>
+          </div>
+        </RevealContainer>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-20 bg-black px-6 border-t border-white/5">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
+          <div className="text-center md:text-left">
+            <h2 className="text-3xl font-heading font-black text-white mb-4 italic">27TH <span className="text-primary not-italic">BEAUTY</span></h2>
+            <p className="text-white/30 text-sm max-w-xs font-light">Precision products for the modern nail enthusiast and pro technician.</p>
           </div>
           
           <div className="flex gap-8">
-            <a href="https://wa.me/message/4BZ26BABMJQJI1" className="text-white/40 hover:text-primary transition-colors uppercase font-mono text-xs tracking-widest">WhatsApp</a>
-            <a href="https://www.instagram.com/27th_beauty_/" className="text-white/40 hover:text-primary transition-colors uppercase font-mono text-xs tracking-widest">Instagram</a>
+            <a href="https://instagram.com/27th_beauty_" className="text-white/40 hover:text-primary transition-colors">
+              <Instagram size={24} />
+            </a>
           </div>
 
-          <p className="text-white/20 text-xs font-mono uppercase tracking-widest">
-            © {new Date().getFullYear()} 27th Beauty Studio. All rights reserved.
-          </p>
+          <div className="text-center md:text-right">
+            <p className="text-white/40 text-xs uppercase tracking-widest">&copy; {new Date().getFullYear()} 27th Beauty</p>
+            <p className="text-white/20 text-[10px] mt-2 tracking-widest">BENIN CITY • NIGERIA</p>
+          </div>
         </div>
       </footer>
     </main>
   );
 }
 
+function RevealContainer({ children, variant, index = 0 }: { children: React.ReactNode; variant: string; index?: number }) {
+  const { ref, isVisible } = useScrollReveal();
+  
+  const variants: Record<string, string> = {
+    V1: isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12',
+    V2: isVisible ? 'scale-100 opacity-100' : 'scale-90 opacity-0',
+    V3: isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-20',
+    V4: isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10',
+    V5: isVisible ? 'opacity-100 skew-y-0 translate-y-0' : 'opacity-0 skew-y-2 translate-y-8',
+    V7: isVisible ? 'opacity-100 translate-y-0 blur-0' : 'opacity-0 translate-y-6 blur-sm',
+  };
+
+  return (
+    <div ref={ref as any} style={{ transitionDelay: `${index * 120}ms` }} className={`transition-all duration-1000 ${variants[variant]}`}>
+      {children}
+    </div>
+  );
+}
+
 function ContactForm() {
-  const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' });
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -422,57 +422,25 @@ function ContactForm() {
 
   if (sent) {
     return (
-      <div className="flex flex-col items-center justify-center p-12 text-center animate-scaleIn bg-zinc-900 rounded-3xl border border-white/10 shadow-2xl relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-50" />
-        <div className="w-20 h-20 rounded-full bg-primary/20 flex items-center justify-center mb-6 border border-primary/40 relative z-10">
-          <CheckCheck size={32} className="text-primary" />
-        </div>
-        <h3 className="font-heading text-3xl font-black text-white mb-3 relative z-10">Request Sent</h3>
-        <p className="text-white/60 max-w-sm text-lg relative z-10">Thank you. Our studio manager will contact you shortly to confirm your request.</p>
+      <div className="bg-white/5 border border-white/10 p-12 rounded-[2rem] text-center animate-scaleIn">
+        <CheckCheck size={48} className="text-accent mx-auto mb-6" />
+        <h3 className="text-2xl font-heading font-black text-white mb-2">Message Received</h3>
+        <p className="text-white/40">We will respond to your beauty inquiry shortly.</p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 bg-zinc-950 p-8 sm:p-12 rounded-[2.5rem] border border-white/5 shadow-3xl relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 blur-[100px] rounded-full pointer-events-none" />
-      <div className="relative z-10">
-        <h3 className="font-heading text-3xl font-bold text-white mb-8">Secure Your Perfection</h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {(['name', 'email', 'phone'] as const).map(field => (
-            <div key={field} className={field === 'phone' ? 'md:col-span-2' : ''}>
-              <input
-                type={field === 'email' ? 'email' : 'text'}
-                placeholder={field.charAt(0).toUpperCase() + field.slice(1)}
-                value={form[field]}
-                onChange={e => setForm(prev => ({ ...prev, [field]: e.target.value }))}
-                required={field !== 'phone'}
-                className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white placeholder-white/30 text-sm outline-none transition-all duration-300 focus:bg-white/10 focus:border-primary focus:ring-1 focus:ring-primary"
-              />
-            </div>
-          ))}
-          <div className="md:col-span-2">
-            <textarea rows={4} placeholder="Your message or supply inquiry"
-              value={form.message}
-              onChange={e => setForm(prev => ({ ...prev, message: e.target.value }))}
-              required
-              className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white placeholder-white/30 text-sm outline-none resize-none transition-all duration-300 focus:bg-white/10 focus:border-primary focus:ring-1 focus:ring-primary"
-            />
-          </div>
-        </div>
-        <button type="submit" disabled={loading}
-          className="w-full mt-8 bg-primary text-accent py-5 rounded-2xl font-black text-lg hover:brightness-110 hover:shadow-[0_0_30px_rgba(255,20,147,0.3)] transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed flex justify-center items-center gap-3 group">
-          {loading ? (
-            <span className="flex items-center gap-2">
-              <Loader2 className="animate-spin" size={24} /> Processing...
-            </span>
-          ) : (
-            <>
-              Send Inquiry <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-            </>
-          )}
-        </button>
+    <form onSubmit={handleSubmit} className="space-y-4 bg-white/5 p-8 rounded-[2.5rem] border border-white/10">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <input type="text" placeholder="Name" required className="bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white outline-none focus:border-accent transition-colors" />
+        <input type="email" placeholder="Email" required className="bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white outline-none focus:border-accent transition-colors" />
       </div>
+      <input type="text" placeholder="Phone" className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white outline-none focus:border-accent transition-colors" />
+      <textarea rows={4} placeholder="Your message" required className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white outline-none focus:border-accent transition-colors resize-none" />
+      <button type="submit" disabled={loading} className="w-full bg-accent text-zinc-900 py-5 rounded-2xl font-black text-lg hover:brightness-110 transition-all flex justify-center items-center gap-3">
+        {loading ? <Loader2 className="animate-spin" /> : 'Send Message'}
+      </button>
     </form>
   );
 }
